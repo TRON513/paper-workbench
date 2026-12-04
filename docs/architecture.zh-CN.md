@@ -89,7 +89,7 @@ flowchart TD
 
 整库深度研究以论文卡为工作单元。系统扫描可提取的全文，从方法和实验等章节选取材料供模型归纳，分别记录扫描页与模型处理页。已完成的论文卡独立保存。报告生成器按主题汇集卡片和实验证据、分节撰写并保存进度，供研究者导出 Markdown。方法树另有审核步骤，用户可以决定是否采纳分类建议。
 
-**记忆有两种不同的使用期限。** 逐篇取证时，上下文超出字符预算会将较早的工具交互替换成调用记录和页码，需要细节时重新读页。跨任务复用依靠带版本的论文卡、已确认的项目约定，以及续研时显式继承的假设卡。[工具循环](../backend/paper_workbench/harness/loop.py) · [上下文管理](../backend/paper_workbench/harness/context.py) · [论文卡](../backend/paper_workbench/paper_cards.py) · [综述生成](../backend/paper_workbench/deep_report.py)
+**记忆有两种不同的使用期限。** 逐篇取证时，上下文超出字符预算会将较早的工具交互替换成调用记录和页码，需要细节时重新读页。深度研究可以复用兼容的版本化论文卡。模型精读、专项取证与假设研讨会读取已确认的项目约定。后续研讨可显式继承选中的假设卡。[工具循环](../backend/paper_workbench/harness/loop.py) · [上下文管理](../backend/paper_workbench/harness/context.py) · [论文卡](../backend/paper_workbench/paper_cards.py) · [综述生成](../backend/paper_workbench/deep_report.py)
 
 ## 多智能体研讨
 
@@ -123,7 +123,7 @@ flowchart TD
 | 文献与任务持久化 | 论文、版本、页文本、任务事件和卡片保存在 SQLite。PDF 保存在同一数据目录。[数据库迁移](../backend/paper_workbench/migrations/) |
 | 模型与工具 | OpenAI Python SDK 连接 Chat Completions 服务。工具用版本范围约束检索与读页。可选 MCP 通过 stdio 提供只读文献工具。[Harness](../backend/paper_workbench/harness/) · [MCP](../backend/paper_workbench/mcp_server.py) |
 
-从 [配置示例](../backend/.env.example) 创建 `backend/.env`。本地模型使用 `WORKBENCH_MODEL` 和 `WORKBENCH_MODEL_BASE_URL`。远程模型使用 `WORKBENCH_API_MODEL`、`WORKBENCH_API_MODEL_BASE_URL` 和 `WORKBENCH_API_MODEL_API_KEY`。研讨读取 `WORKBENCH_API_MODEL_SOL` 或 `WORKBENCH_API_MODEL_ASTRA`，对应配置项应填实际网关支持的模型 ID，并满足研讨的 Sol / Astra 模型约束。
+从 [配置示例](../backend/.env.example) 创建 `backend/.env`。本地模型使用 `WORKBENCH_MODEL` 和 `WORKBENCH_MODEL_BASE_URL`。远程模型使用 `WORKBENCH_API_MODEL`、`WORKBENCH_API_MODEL_BASE_URL` 和 `WORKBENCH_API_MODEL_API_KEY`。研讨读取 `WORKBENCH_API_MODEL_SOL` 或 `WORKBENCH_API_MODEL_ASTRA`，启用的档位需要端点支持对应的确切模型 ID，即 `gpt-6.2-sol` 或 `gpt-6.2-astra`。
 
 默认数据目录为 `.local/data/`，可通过 `WORKBENCH_DATA_DIR` 指定。FastAPI 的 `GET /health` 检查 API 进程，`GET /ready` 检查近期 Worker 心跳。首发以本机单用户为运行边界。
 

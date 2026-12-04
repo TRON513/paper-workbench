@@ -2,7 +2,7 @@
 
 [English](README.md) · [技术架构与工作流](docs/architecture.zh-CN.md)
 
-**Paper Workbench 是面向文献研究的开源 Agent Harness。** 研究者从自己的 Zotero 文献库或一组 PDF 出发，在同一个桌面工作区精读原文、比较方法、撰写综述，并把值得验证的问题带入下一轮研究。Harness 负责组织模型、工具和任务状态，让一次阅读留下可复用的论文卡，让跨论文结论保留可以核对的出处。
+**Paper Workbench 是面向文献研究的开源 Agent Harness。** 研究者从自己的 Zotero 文献库或一组 PDF 出发，在同一个桌面工作区精读原文、比较方法、撰写综述，并把值得验证的问题带入下一轮研究。Harness 负责组织模型、工具和任务状态，在深度研究中逐篇保存可复用的论文卡，并为跨论文结论保留出处。
 
 ## 从一组论文到一份综述
 
@@ -62,6 +62,6 @@ python3 -m venv .local/venv
 
 打开工作台，新建项目并导入第一篇 PDF，即可使用全文检索和阅读器。Zotero 直连需要同机运行 Zotero Desktop 10+，并在高级设置中允许本机应用通讯。[打开本机工作台](http://localhost:3000/)
 
-使用模型分析时，将 `backend/.env.example` 复制为 `backend/.env`，填写端点、模型 ID 和密钥后重启。远程模型会收到任务使用的问题和材料摘录。多智能体假设研讨需要支持 Sol 或 Astra 的端点。[模型配置示例](backend/.env.example)
+使用模型分析时，将 `backend/.env.example` 复制为 `backend/.env`，填写端点、模型 ID 和密钥后重启。远程模型会收到任务使用的问题和材料摘录。多智能体假设研讨需要支持 `gpt-6.2-sol` 或 `gpt-6.2-astra` 的端点。[模型配置示例](backend/.env.example)
 
 本版面向单用户桌面环境，采用 MIT 许可证。[许可证](LICENSE) · [项目来源与第三方组件](NOTICE)

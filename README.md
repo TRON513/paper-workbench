@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Architecture and workflows](docs/architecture.md)
 
-**Paper Workbench is an open-source agent harness for literature research.** Bring a Zotero collection or a set of PDFs into a desktop workspace to read papers, compare methods, write a literature review, and develop hypotheses. The harness coordinates models, tools, and persistent job state. A close reading becomes a reusable paper card, and a finding in a review can lead you back to the edition and page that support it.
+**Paper Workbench is an open-source agent harness for literature research.** Bring a Zotero collection or a set of PDFs into a desktop workspace to read papers, compare methods, write a literature review, and develop hypotheses. The harness coordinates models, tools, and persistent job state. Deep research saves each reading as a reusable paper card, and a finding in a review can lead you back to the edition and page that support it.
 
 ## From a collection to a literature review
 
@@ -62,6 +62,6 @@ python3 -m venv .local/venv
 
 Create a project and import a PDF to use full-text search and the reader. To import from Zotero Desktop 10+, enable communication with local applications in its Advanced preferences and run Zotero on the same machine. [Open the local workspace](http://localhost:3000/)
 
-To enable model analysis, copy `backend/.env.example` to `backend/.env`, enter the service URL, model ID and key, then restart. Remote models receive the question and excerpts used by the task. Hypothesis debate requires an endpoint serving Sol or Astra. [Example configuration](backend/.env.example)
+To enable model analysis, copy `backend/.env.example` to `backend/.env`, enter the service URL, model ID and key, then restart. Remote models receive the question and excerpts used by the task. Hypothesis debate requires an endpoint serving `gpt-6.2-sol` or `gpt-6.2-astra`. [Example configuration](backend/.env.example)
 
 This release targets a single-user desktop and is distributed under the MIT license. [License](LICENSE) · [Attribution and third-party components](NOTICE)
