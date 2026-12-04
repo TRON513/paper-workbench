@@ -1,0 +1,251 @@
+.workspace {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: min(42rem, calc(100dvh - 6rem));
+}
+
+.toolbar, .toolbarActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.toolbar {
+  justify-content: space-between;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.workspace .toolbar h2 { font-size: 0.9rem; }
+.toolbarActions { gap: 0.45rem; }
+.history { position: relative; }
+
+.history > summary, .evidence > summary, .controls > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  width: fit-content;
+  list-style: none;
+}
+
+.history > summary::-webkit-details-marker,
+.evidence > summary::-webkit-details-marker,
+.controls > summary::-webkit-details-marker { display: none; }
+
+.workspace .history > summary {
+  padding: 0.3rem 0.48rem;
+  border-radius: 0.4rem;
+  color: var(--quiet);
+  font-size: 0.8rem;
+}
+
+.history > summary:hover, .history[open] > summary { background: var(--green-soft); }
+
+.historyMenu {
+  position: absolute;
+  inset: calc(100% + 0.4rem) 0 auto auto;
+  z-index: 2;
+  width: min(23rem, 70vw);
+  display: grid;
+  justify-items: start;
+  gap: 0.55rem;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.78rem;
+  background: var(--surface);
+  box-shadow: 0 0.5rem 1.4rem #22201815;
+}
+
+.historyMenu ul {
+  width: 100%;
+  max-height: 15rem;
+  overflow: auto;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.workspace .historyMenu li button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.36rem 0.55rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.workspace .historyMenu li button:hover,
+.workspace .historyMenu li button[aria-pressed="true"] { background: var(--green-soft); }
+
+.thread, .compose {
+  width: min(100%, 48rem);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.thread {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  padding-block: 1.05rem;
+}
+
+.thread:has(.welcome) {
+  flex: none;
+  padding-block: clamp(3.2rem, 11vh, 6rem) 0.95rem;
+}
+.welcome { display: grid; justify-items: center; gap: 0.42rem; text-align: center; }
+.welcome svg { color: var(--green-deep); }
+.workspace .welcome h3 { font-size: clamp(1.45rem, 2.3vw, 1.85rem); font-weight: 620; letter-spacing: -0.027em; }
+.welcome p { color: var(--quiet); font-size: 0.86rem; }
+
+.question {
+  justify-self: end;
+  width: fit-content;
+  max-width: min(87%, 58ch);
+  padding: 0.52rem 0.82rem;
+  border-radius: 1rem;
+  background: var(--green-soft);
+  font-size: 0.97rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.answer { display: grid; gap: 0.63rem; min-width: 0; }
+.answerStatus { display: flex; gap: 0.4rem 0.8rem; flex-wrap: wrap; align-items: baseline; }
+.answerStatus strong { font-size: 0.9rem; }
+.prose { display: grid; gap: 0.72rem; line-height: 1.7; font-size: 0.98rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.progress { color: var(--quiet); }
+
+.workspace a.citation {
+  display: inline-block;
+  margin-inline: 0.15rem;
+  padding: 0 0.34rem;
+  border-radius: 0.38rem;
+  background: var(--green-soft);
+  color: var(--green-deep);
+  font-size: 0.77rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.workspace a.citation:hover { text-decoration: underline; }
+.evidence { border-top: 1px solid var(--line); padding-top: 0.55rem; }
+.workspace .evidence > summary { font-size: 0.83rem; }
+.evidence > summary svg:last-child, .controls > summary svg:last-child { transform: rotate(-90deg); }
+.evidence[open] > summary svg:last-child, .controls[open] > summary svg:last-child { transform: none; }
+
+.sources {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0;
+  margin: 0.52rem 0 0;
+  list-style: none;
+}
+
+.sources li {
+  display: grid;
+  gap: 0.31rem;
+  min-width: 0;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.64rem;
+  scroll-margin-block: 4.5rem 10rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.sources li:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.sources strong { font-size: 0.84rem; }
+.sources a { font-size: 0.78rem; }
+.sources blockquote {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 2px solid var(--line);
+  color: var(--quiet);
+  font-size: 0.83rem;
+  white-space: pre-wrap;
+}
+
+.compose {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  gap: 0.36rem;
+  padding: 0.35rem 0 0.45rem;
+  background: linear-gradient(transparent, var(--surface) 0.9rem);
+}
+
+.thread:has(.welcome) + .compose { position: static; background: none; }
+.composeBox {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 0.4rem 0.55rem 0.36rem;
+  background: var(--surface);
+  box-shadow: 0 0.18rem 0.7rem #2220180b;
+}
+
+.workspace .composeBox textarea {
+  display: block;
+  field-sizing: content;
+  min-height: 2.65rem;
+  max-height: 8rem;
+  padding: 0.34rem 0.34rem;
+  border: 0;
+  border-radius: 0.45rem;
+  resize: none;
+}
+
+.composeToolbar { display: flex; gap: 0.65rem; justify-content: space-between; align-items: flex-start; }
+.controls { flex: 1; min-width: 0; }
+.workspace .controls > summary {
+  max-width: 100%;
+  min-height: 2rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.48rem;
+  color: var(--quiet);
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+.controls > summary svg { flex: none; }
+.controls > summary:hover, .controls[open] > summary { background: var(--green-soft); }
+.context { overflow: hidden; text-overflow: ellipsis; font-weight: 450; }
+.context::before { content: "·"; margin-inline: 0.08rem 0.43rem; }
+.options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; padding: 0 0.1rem 0.25rem; }
+.controls[open] .options { margin-top: 0.55rem; }
+.workspace .options label { display: flex; flex-direction: column; font-size: 0.77rem; color: var(--quiet); }
+.workspace .options select { min-height: 2rem; padding: 0.28rem 0.36rem; font-size: 0.79rem; text-overflow: ellipsis; }
+.workspace .composeBox button.send { width: 2rem; min-height: 2rem; border-radius: 50%; padding: 0; flex: none; }
+.disclosure { color: var(--quiet); text-align: center; font-size: 0.73rem; }
+.compose:has(.controls[open]) .disclosure { display: none; }
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.38rem;
+  margin-top: 0.25rem;
+}
+.workspace .examples button {
+  min-height: 1.9rem;
+  padding: 0.22rem 0.65rem;
+  border-color: var(--line);
+  border-radius: 2rem;
+  color: var(--quiet);
+  font-size: 0.78rem;
+}
+
+@container (max-width: 38rem) {
+  .thread, .compose { width: 100%; }
+  .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-workbench"
+version = "0.1.0"
+description = "Local research library, evidence API, and durable review worker."
+requires-python = ">=3.11"
+dependencies = [
+  "bibtexparser>=2.1,<3",
+  "fastapi>=0.115",
+  "httpx>=0.28,<1",
+  "openai>=2.0,<3",
+  "pdfplumber>=0.11,<0.12",
+  "pydantic>=2.9,<3",
+  "pydantic-settings>=2.5,<3",
+  "python-multipart>=0.0.34",
+  "PyYAML>=6,<7",
+  "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "packaging>=24"]
+hybrid = ["qdrant-client>=1.13,<1.15", "sentence-transformers>=3.0,<7"]
+mcp = ["mcp>=2.3,<3"]
+
+[project.scripts]
+paper-workbench-worker = "paper_workbench.worker:main"
+paper-workbench-mcp = "paper_workbench.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["paper_workbench*"]
+
+[tool.setuptools.package-data]
+paper_workbench = ["migrations/*.sql"]

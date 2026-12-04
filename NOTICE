@@ -1,0 +1,13 @@
+Paper Workbench / 科研证据工作台
+
+This workbench was developed in a checkout of ResearchPilot and extracted
+into a standalone project. See the original MIT license in LICENSE.
+ResearchPilot: https://github.com/peng1z/ResearchPilot
+Migration baseline: ebc765d9871c70d92a1e6e3551fd27725cd38d05
+
+科研证据工作台的早期开发基于 ResearchPilot 检出目录，现已迁为独立项目。
+上方链接为原项目和迁移基线，原 MIT 许可见 LICENSE。
+
+The in-app PDF reader uses Mozilla PDF.js under the Apache License 2.0.
+站内 PDF 阅读器使用 Mozilla PDF.js，遵循 Apache License 2.0。
+PDF.js: https://github.com/mozilla/pdf.js

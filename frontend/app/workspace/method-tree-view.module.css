@@ -1,0 +1,96 @@
+.view, .main, .sidebar, .detail, .editor, .suggestions, .networkShell, .paperLinks {
+  display: grid;
+  min-width: 0;
+  gap: 0.85rem;
+}
+.header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem 1rem; }
+.view .header h2, .view .networkShell h4 { display: flex; align-items: center; gap: 0.45rem; }
+.view .header h2 { font-size: 1.25rem; }
+.view .header h3 { font-size: 1.13rem; }
+.view p { margin: 0; color: var(--quiet); }
+.view .header p, .networkShell p, .sidebar p { font-size: 0.82rem; }
+.view .description { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.layout { display: grid; grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.9fr); align-items: start; gap: 1rem; }
+.sidebar, .detail, .editor, .suggestions {
+  padding: clamp(0.78rem, 2vw, 1.15rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.64rem;
+}
+.sidebar { max-height: 43rem; overflow: auto; }
+.treeList, .simpleList, .relationList, .suggestionList { margin: 0; list-style: none; padding: 0; }
+.treeList ul { margin-inline-start: 0.43rem; padding-inline-start: 0.48rem; border-inline-start: 1px solid var(--line); }
+.treeRow { display: flex; gap: 0.2rem; align-items: flex-start; padding-block: 0.13rem; }
+.view button.disclosure, .leaf { width: 1.35rem; flex: 0 0 1.35rem; }
+.view button.disclosure { min-height: 1.9rem; padding: 0; border-color: transparent; background: transparent; }
+.disclosure[aria-expanded="true"] svg { transform: rotate(90deg); }
+.view button.treeNode { display: flex; width: 100%; justify-content: space-between; text-align: start; border-color: transparent; }
+.treeNode span:first-child { overflow-wrap: anywhere; min-width: 0; }
+.view button.treeNode[aria-pressed="true"] { border-color: #acbef8; background: var(--green-soft); }
+.counter { min-width: 1.35rem; text-align: center; border-radius: 1rem; color: var(--quiet); background: #edf1f7; }
+.breadcrumb { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.view .breadcrumb button { min-height: 1.55rem; padding: 0.04rem 0.35rem; }
+.detail .editor, .suggestions { background: #f8faff; }
+.notice { padding: 0.7rem; border: 1px solid var(--line); border-radius: 0.4rem; background: var(--green-soft); }
+.view div.notice[role="alert"] { border-color: #eccccc; background: var(--alert-bg); }
+.view div.notice[role="alert"] p { color: var(--alert); }
+.notice .editor, .notice > div { margin-top: 0.45rem; }
+.assign { border-top: 1px solid var(--line); padding-top: 0.55rem; }
+.assign form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 0.55rem; align-items: end; padding-top: 0.55rem; }
+.assign label { min-width: 0; }
+.assign select { text-overflow: ellipsis; }
+.network { display: grid; grid-template-columns: minmax(7rem, 0.65fr) minmax(0, 2fr); align-items: center; gap: 1.55rem; padding: 0.75rem; border-radius: 0.5rem; background: #f5f7fc; }
+.focus { position: relative; display: flex; gap: 0.45rem; align-items: flex-start; padding: 0.64rem; border-radius: 0.4rem; background: var(--green-deep); color: #fff; overflow-wrap: anywhere; }
+.focus svg { flex: none; margin-top: 0.12rem; }
+.focus::after { content: ""; position: absolute; inset-inline-start: 100%; top: 50%; border-top: 1px solid #a6b6d3; width: 1.55rem; }
+.neighbors { display: grid; gap: 0.52rem; min-width: 0; }
+.relations { display: grid; gap: 0.4rem; min-width: 0; padding: 0.62rem; border: 1px solid var(--line); border-radius: 0.4rem; background: var(--surface); }
+.relations h5 { margin: 0; font: inherit; font-weight: 700; }
+.simpleList, .relationList { display: grid; gap: 0.27rem; }
+.simpleList li, .relationList li { min-width: 0; }
+.relationList li { display: flex; align-items: flex-start; gap: 0.4rem; }
+.view .simpleList button, .view .relationList button:first-child { min-height: 1.68rem; padding: 0.15rem 0.28rem; max-width: 100%; text-align: start; overflow-wrap: anywhere; border-color: transparent; background: transparent; }
+.view .simpleList button:hover, .view .relationList button:first-child:hover { background: var(--green-soft); }
+.paperLinks > button { justify-self: start; }
+.suggestionList { display: grid; gap: 0.45rem; max-height: 26rem; overflow: auto; padding: 0.15rem; }
+.suggestionList li { padding: 0.55rem 0.63rem; border: 1px solid var(--line); border-radius: 0.4rem; background: var(--surface); overflow-wrap: anywhere; }
+.view .suggestionList label { display: flex; gap: 0.55rem; }
+.suggestionList details { margin: 0.3rem 0 0 1.56rem; font-size: 0.8rem; }
+.suggestionList blockquote { margin: 0.3rem 0; padding-inline-start: 0.55rem; border-inline-start: 2px solid #93a5c6; }
+.suggestions > button { justify-self: start; }
+.main { scroll-margin-block-start: 6rem; }
+
+.map { display: grid; gap: 0.65rem; min-width: 0; padding: 0.8rem; border: 1px solid var(--line); border-radius: 0.55rem; background: var(--surface); }
+.map output { min-width: 2.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.mapLegend { display: flex; flex-wrap: wrap; gap: 0.45rem 0.9rem; font-size: 0.78rem; color: var(--quiet); }
+.mapFrame { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 0.4rem; background: #f4f7fd; }
+.mapCanvas { position: absolute; inset: 0; pointer-events: none; width: 100%; height: 100%; }
+.mapViewport { position: relative; overflow: auto; height: clamp(18rem, 50vh, 36rem); }
+.mapExtent { position: relative; }
+.mapStage { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; }
+.mapExtent { overflow: clip; }
+.view button.mapNode {
+  position: absolute;
+  align-items: center;
+  justify-content: flex-start;
+  border-color: #a7b7d6;
+  padding: 0.25rem 0.42rem;
+  text-align: start;
+}
+.view button.mapNode[data-kind="paper"] { color: #41547b; border-color: #b7c4d9; }
+.view button.mapNode[aria-pressed="true"] { outline: 2px solid var(--green); background: var(--green-soft); }
+.mapNode svg, .mapNode small { flex: none; }
+.mapNode span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+
+@media (max-width: 53rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { max-height: 20rem; }
+}
+@container reader-workspace (max-width: 47rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { max-height: 13rem; }
+}
+@media (max-width: 36rem) {
+  .network { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .focus::after { inset-inline-start: 50%; top: 100%; border: 0; border-inline-start: 1px solid #a6b6d3; width: 0; height: 0.9rem; }
+}

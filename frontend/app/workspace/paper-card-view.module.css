@@ -1,0 +1,71 @@
+.card {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.9rem);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.card .titleRow h3 {
+  flex: 1 1 22rem;
+  font-size: clamp(1.25rem, 2.7vw, 1.8rem);
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+}
+
+.lead, .chapter {
+  display: grid;
+  gap: 0.72rem;
+  min-width: 0;
+}
+
+.lead {
+  background: var(--green-soft);
+  border-inline-start: 0.22rem solid var(--green);
+  padding: 0.8rem 1rem;
+  border-radius: 0.35rem;
+}
+
+.card .lead h4 { color: var(--green-deep); }
+.lead .field > p { font-weight: 600; font-size: 1rem; }
+
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  padding-block: 0.48rem;
+  font-size: 0.81rem;
+}
+
+.contents a {
+  padding-block: 0.2rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+
+.chapter {
+  border-top: 1px solid var(--line);
+  padding-block: 1.1rem 0.2rem;
+}
+
+.card .chapter h4 { font-size: 1.12rem; }
+.chapter h5 {
+  margin: 0;
+  font: inherit;
+  font-size: 0.87rem;
+  font-weight: 650;
+}
+
+.field { display: grid; gap: 0.42rem; min-width: 0; }
+
+.field > p {
+  width: min(100%, 76ch);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+
+.evidence { font-size: 0.8rem; }
+.evidence blockquote { overflow-wrap: anywhere; }

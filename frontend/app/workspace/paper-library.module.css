@@ -1,0 +1,357 @@
+.pageHeader {
+  padding-block: 0.32rem 0.25rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem);
+  align-items: start;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.catalog, .aside {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.72rem;
+}
+
+.catalog {
+  display: grid;
+  scroll-margin-top: 5.8rem;
+}
+
+.catalogHeader, .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.65rem 0.88rem;
+}
+
+.catalogHeading, .libraryCounts {
+  display: flex;
+  align-items: center;
+  gap: 0.58rem;
+}
+
+.catalogHeading > svg {
+  color: var(--green-deep);
+  flex: none;
+}
+
+.libraryCounts {
+  gap: 0.75rem;
+  color: var(--quiet);
+  font-size: 0.79rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.libraryCounts > span {
+  padding: 0.15rem 0.55rem;
+  background: var(--canvas);
+  border-radius: 1rem;
+}
+
+.libraryCounts > span[data-active="true"] {
+  color: var(--green-deep);
+  background: var(--green-soft);
+}
+
+.catalog > p, .catalogNotice {
+  margin: 0.25rem 0.88rem 0.7rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0 0.88rem 0.65rem;
+}
+
+.searchBox {
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+.searchBox > svg {
+  position: absolute;
+  inset-inline-start: 0.72rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--quiet);
+  pointer-events: none;
+}
+
+.searchBox > input[type="search"] {
+  padding-inline-start: 2.1rem;
+}
+
+.filterStatus {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.88rem 0.45rem;
+}
+
+.empty {
+  min-height: 11rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 1.25rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.empty > svg {
+  margin-bottom: 0.28rem;
+  color: var(--green-deep);
+}
+
+.empty > p {
+  margin: 0;
+  color: var(--quiet);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.rows:last-child {
+  border-bottom: 0;
+}
+
+.row {
+  --selection-inset: 1.76rem;
+  min-width: 0;
+  padding: 0.67rem 0.88rem 0.59rem;
+  border-top: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-radius: 0 0 0.72rem 0.72rem;
+}
+
+.row[data-checked="true"] {
+  background: color-mix(in srgb, var(--green-soft) 56%, var(--surface));
+  box-shadow: inset 3px 0 var(--green);
+}
+
+.versionRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 0.2rem 0.6rem;
+  align-items: start;
+}
+
+.row .versionRow > label {
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.row .versionRow > label > span {
+  font-size: 0.93rem;
+  line-height: 1.42;
+}
+
+.versionRow > div {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  padding-inline-start: var(--selection-inset);
+  font-size: 0.75rem;
+}
+
+.versionRow code {
+  color: inherit;
+  background: transparent;
+  font-size: inherit;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.versionRow > .pdfLink {
+  display: inline-flex;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-items: center;
+  align-self: start;
+  gap: 0.32rem;
+  min-height: 2rem;
+  padding-inline: 0.48rem;
+  border: 1px solid var(--line);
+  border-radius: 0.42rem;
+  background: var(--surface);
+  font-size: 0.73rem;
+  font-weight: 680;
+  text-decoration: none;
+}
+
+.versionRow > .pdfLink:hover {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.row .rowInset {
+  margin-inline-start: var(--selection-inset);
+}
+
+.rowFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.14rem 0.7rem;
+  min-width: 0;
+}
+
+.row .editor {
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.aside {
+  display: grid;
+  gap: 0.62rem;
+  padding: 0.72rem;
+}
+
+.aside > h2 {
+  margin-block-end: 0.12rem;
+}
+
+.tool {
+  min-width: 0;
+  padding-inline: 0.72rem;
+  background: var(--canvas);
+  border-radius: 0.52rem;
+  border: 1px solid var(--line);
+}
+
+.tool[open] {
+  padding-bottom: 0.75rem;
+  background: var(--surface);
+}
+
+.tool .toolSummary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.45rem;
+  list-style: none;
+  color: var(--ink);
+}
+
+.toolSummary::-webkit-details-marker {
+  display: none;
+}
+
+.toolSummary > svg:first-child {
+  color: var(--green-deep);
+}
+
+.toolSummary > svg:last-child {
+  color: var(--quiet);
+}
+
+.tool[open] > .toolSummary {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.65rem;
+}
+
+.tool[open] > .toolSummary > svg:last-child {
+  rotate: 180deg;
+}
+
+.tool > p, .zotero p {
+  margin-block: 0.5rem;
+}
+
+.pdfForm input[type="file"]::file-selector-button {
+  font: inherit;
+  color: var(--green-deep);
+  font-weight: 620;
+  cursor: pointer;
+  background: var(--green-soft);
+  border: 0;
+  border-radius: 0.28rem;
+  padding: 0.16rem 0.38rem;
+}
+
+.importSection {
+  border: 1px solid var(--line);
+}
+
+.zotero .importMessage {
+  margin: 0;
+  padding: 0.54rem 0.65rem;
+  border-radius: 0.38rem;
+  color: var(--green-deep);
+  background: var(--green-soft);
+  overflow-wrap: anywhere;
+}
+
+.importProgress {
+  width: 100%;
+  height: 0.45rem;
+  border: 0;
+  border-radius: 0.45rem;
+  accent-color: var(--green);
+}
+
+@media (min-width: 75rem) {
+  .filters {
+    grid-template-columns: minmax(9rem, 1.55fr) repeat(3, minmax(0, 1fr));
+  }
+
+  .searchBox {
+    grid-column: auto;
+  }
+}
+
+@container reader-workspace (max-width: 47rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .searchBox {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aside {
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 37rem) {
+  .pageHeader {
+    flex-wrap: wrap;
+    align-items: start;
+  }
+
+  .catalogHeader, .pagination, .filters, .filterStatus, .row {
+    padding-inline: 0.78rem;
+  }
+}
